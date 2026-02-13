@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Special Valentine's Day</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #ffe6e6, #ffb3ba); /* Pink gradient */
+            color: #d63384;
+            text-align: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .heart {
+            position: absolute;
+            font-size: 2em;
+            animation: float 6s linear infinite;
+            color: #ff69b4;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+        .question {
+            font-size: 2em;
+            margin: 50px 0;
+        }
+        button {
+            font-size: 1.5em;
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        #yesBtn {
+            background-color: #ff69b4;
+            color: white;
+        }
+        #noBtn {
+            background-color: #ccc;
+            color: black;
+        }
+        .hidden {
+            display: none;
+        }
+        .message {
+            font-size: 1.5em;
+            margin: 20px 0;
+        }
+        .beautiful-message {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: 20px auto;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .slideshow {
+            max-width: 400px;
+            margin: 20px auto;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+        .slide {
+            display: none;
+            width: 100%;
+        }
+        .slide.active { display: block; }
+        .emoji-display {
+            font-size: 5em;
+            margin: 50px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    
+    <!-- Initial Question with Animation -->
+    <div id="questionSection">
+        <h1>Happy Valentine's Day 💕</h1>
+        <div class="question" id="animatedText"></div>
+        <div id="buttons" class="hidden">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+    
+    <!-- Emoji Display for No (shows for 5 seconds) -->
+    <div id="emojiSection" class="hidden emoji-display">
+        😠
+    </div>
+    
+    <!-- Yes Response -->
+    <div id="yesSection" class="hidden">
+        <div id="goodMessage" class="message">Yay! I'm so happy! 😍</div>
+        <div id="beautifulMessage" class="beautiful-message hidden">
+            <h2>My LOve</h2>
+            <p>Though miles separate us, my heart is always with you. Every moment apart makes me cherish you more—your voice in my dreams, your smile in my thoughts. Our love is a bridge over any distance, growing stronger with every shared laugh and whispered 'I love you.' I can't wait to hold you close and make memories that last forever. Happy Valentine's Day, my love—you're my everything. ❤️</p>
+        </div>
+        <div class="slideshow" id="slideshow">
+            <img class="slide active" src="https://via.placeholder.com/400x300/ffcccc/000000?text=Our+First+Date" alt="Memory 1">
+            <img class="slide" src="https://via.placeholder.com/400x300/ffcccc/000000?text=Our+Favorite+Place" alt="Memory 2">
+            <img class="slide" src="https://via.placeholder.com/400x300/ffcccc/000000?text=Our+Future+Together" alt="Memory 3">
+        </div>
+        <!-- Audio Song Section (Add your song here) -->
+        <div id="songSection">
+            <audio id="valentineSong" controls loop>
+                <source src="8fb903627e59f4e077892f0f25248bd0.mp4" type="audio/mpeg"> <!-- Replace 'your-song.mp3' with your song file name -->
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+    </div>
+    
+    <script>
+        // Floating hearts animation
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            document.getElementById('hearts').appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createHeart, 500);
+        
+        // Text Animation Sequence
+        const animatedText = document.getElementById('animatedText');
+        const buttons = document.getElementById('buttons');
+        
+        setTimeout(() => {
+            animatedText.textContent = "Will u be my valentine";
+        }, 500); // Start after 0.5s
+        
+        setTimeout(() => {
+            animatedText.textContent = "Valentine 🤔";
+        }, 2500); // Change after 2s
+        
+        setTimeout(() => {
+            animatedText.textContent = "Nahhhh will u be my forever";
+        }, 4500); // Change after 2s
+        
+        setTimeout(() => {
+            buttons.classList.remove('hidden'); // Show buttons after animation
+        }, 6500); // After 2s
+        
+        // Button interactions
+        document.getElementById('yesBtn').addEventListener('click', function() {
+            document.getElementById('questionSection').classList.add('hidden');
+            document.getElementById('yesSection').classList.remove('hidden');
+            document.getElementById('goodMessage').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('goodMessage').classList.add('hidden');
+                document.getElementById('beautifulMessage').classList.remove('hidden');
+                // Play song on Yes click
+                const song = document.getElementById('valentineSong');
+                song.play().catch(e => console.log('Autoplay blocked, play manually'));
+            }, 2000); // Show good message for 2 seconds, then beautiful message and play song
+        });
+        
+        document.getElementById('noBtn').addEventListener('click', function() {
+            document.getElementById('emojiSection').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('emojiSection').classList.add('hidden');
+            }, 5000); // Show emoji for 5 seconds, then hide
+        });
+        
+        // Simple slideshow (only in yes section)
+        let slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+        setInterval(() => {
+            if (!document.getElementById('yesSection').classList.contains('hidden')) {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }
+        }, 3000);
+    </script>
+</body>
+</html>
